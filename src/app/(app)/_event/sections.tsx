@@ -1,5 +1,4 @@
 import { MapPin, Pencil } from "lucide-react";
-import { Avatar } from "@/components/avatar";
 import { BackButton } from "@/components/back-button";
 import { GameNotes } from "@/components/game-notes";
 import { GameTimeline } from "@/components/game-timeline";
@@ -7,6 +6,7 @@ import { GameVotes } from "@/components/game-votes";
 import { MarginBar } from "@/components/margin-bar";
 import { MatchCard } from "@/components/match-card";
 import { NoteForm } from "@/components/note-form";
+import { PlayerFace } from "@/components/player-face";
 import { RsvpButtons } from "@/components/rsvp-buttons";
 import { TeamSection } from "@/components/team-board/team-section";
 import { TeamSheetFill } from "@/components/team-sheet-fill";
@@ -139,7 +139,7 @@ export function ComingBody({ data, withRsvp }: { data: LoadedEvent; withRsvp?: b
                         p.userId === me.id && "ring-2 ring-navy",
                       )}
                     >
-                      <Avatar name={p.name} src={p.image} size={28} />
+                      <PlayerFace name={p.name} image={p.image} size={28} />
                       <span className="font-medium">{p.name}</span>
                       {p.note && <span className="text-ink/50">({p.note})</span>}
                     </li>
@@ -226,7 +226,6 @@ export function tilePage(tile: GameTile, data: LoadedEvent) {
     case "coming":
       return {
         title: data.upcoming ? "Who's coming" : "Who said they'd come",
-        meta: `${data.yes.length} in`,
         body: <ComingBody data={data} withRsvp />,
       };
     case "team":
@@ -236,7 +235,6 @@ export function tilePage(tile: GameTile, data: LoadedEvent) {
     case "notes":
       return {
         title: "Notes",
-        meta: data.notes.length || undefined,
         action: <NoteForm eventId={ev.id} />,
         body: <GameNotes notes={data.notes} canDelete={(n) => n.authorId === me.id || canModerate(me)} />,
       };

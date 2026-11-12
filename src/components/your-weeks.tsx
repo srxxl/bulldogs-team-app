@@ -1,7 +1,7 @@
 import { Check } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { bestStreak, currentStreak, type HoopWeek, hoop } from "@/lib/hoops";
+import { type HoopWeek, hoop } from "@/lib/hoops";
 import { formatDateOnly } from "@/lib/time";
 
 const MONTHS = [
@@ -20,16 +20,13 @@ const MONTHS = [
 ];
 
 /**
- * Your weeks, at the foot of the Fitness page, like the form column in a footy record: your streak as a big
- * outlined number, then each week as a chip (a red tick when complete, otherwise a circle with a slice per activity, navy where you did it),
+ * Your weeks, under the Fitness tile on /boards, like the form column in a footy record: each
+ * week as a chip (a red tick when complete, otherwise a circle with a slice per activity, navy where you did it),
  * a month at a time. Swipe back through the months; it starts on this one. A past week's chip opens what the team
  * did that week. Weeks with nothing picked aren't shown.
  */
-export function YourWeeks({ weeks, thisWeek }: { weeks: HoopWeek[]; thisWeek: string }) {
+export function YourWeeks({ weeks, thisWeek, className }: { weeks: HoopWeek[]; thisWeek: string; className?: string }) {
   const picked = weeks.filter((w) => w.picks.length > 0 && w.week <= thisWeek);
-  const streak = currentStreak(weeks, thisWeek);
-  const best = bestStreak(weeks);
-  const complete = picked.filter((w) => hoop(w).closed).length;
 
   // newest first, both the months and the weeks in each, so this week is at the far left where the swipe starts
   const months = new Map<string, HoopWeek[]>();
@@ -39,32 +36,21 @@ export function YourWeeks({ weeks, thisWeek }: { weeks: HoopWeek[]; thisWeek: st
   }
 
   return (
-    <section id="weeks" aria-labelledby="weeks-title" className="scroll-mt-6 rounded-[28px] bg-white p-5 md:p-7">
+    <section
+      id="weeks"
+      aria-labelledby="weeks-title"
+      className={cn("scroll-mt-6 rounded-[28px] bg-white p-5 md:p-7", className)}
+    >
       <h2 id="weeks-title" className="sr-only">
         Your weeks
       </h2>
-      <div className="flex items-end gap-4">
-        <span aria-hidden className="display-num num-outline text-[7rem] text-navy">
-          {streak}
-        </span>
-        <div className="pb-2">
-          <p className="font-display text-3xl leading-none font-black text-navy">
-            <span className="sr-only">{streak} </span>week streak
-          </p>
-          {picked.length > 0 && (
-            <p className="mt-1 text-sm text-ink/60">
-              Best {best}, {complete} complete all up
-            </p>
-          )}
-        </div>
-      </div>
 
       {picked.length === 0 ? (
-        <p className="mt-4 text-ink/60">Your weeks show up here once the skips and coaches start picking.</p>
+        <p className="text-ink/60">Your weeks show up here once the skips and coaches start picking.</p>
       ) : (
         <ul
           aria-label="Your weeks, month by month"
-          className="-mx-5 mt-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 md:-mx-7 md:scroll-px-7 md:px-7"
+          className="-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-3 overflow-x-auto px-5 pb-1 md:-mx-7 md:scroll-px-7 md:px-7"
         >
           {[...months].map(([key, ws]) => {
             return (

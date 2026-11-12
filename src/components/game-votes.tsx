@@ -1,7 +1,7 @@
 import { cn } from "@/lib/cn";
 import { formatDateOnly } from "@/lib/time";
 import type { Ballot, TallyRow } from "@/lib/votes";
-import { Avatar } from "./avatar";
+import { PlayerFace } from "./player-face";
 import { VoteForm } from "./vote-form";
 
 type Candidate = { id: string; name: string; guernsey: number | null; image: string | null; played: boolean };
@@ -99,7 +99,7 @@ export function VoteRows({
           <span className={cn("display-num shrink-0 font-black text-red", compact ? "w-4 text-xl" : "w-6 text-2xl")}>
             {i + 1}
           </span>
-          <Avatar name={r.name} src={r.image} size={compact ? 24 : 30} />
+          <PlayerFace name={r.name} image={r.image} size={compact ? 24 : 30} />
           <span className="min-w-0 flex-1">
             <span className={cn("block truncate font-semibold", compact && "text-sm")}>{r.name}</span>
             {bars && (

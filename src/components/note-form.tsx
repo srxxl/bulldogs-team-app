@@ -7,7 +7,7 @@ import { Field, FormMessage, Input, SubmitButton, Textarea } from "./forms";
 import { Sheet } from "./sheet";
 import { buttonClass } from "./ui";
 
-/** "Add note" for one game. Anyone in the squad. */
+/** A plus that adds a note to one game. Anyone in the squad. */
 export function NoteForm({ eventId }: { eventId: string }) {
   const [open, setOpen] = useState(false);
   const [state, action] = useActionState(createNote, null);
@@ -19,10 +19,11 @@ export function NoteForm({ eventId }: { eventId: string }) {
       open={open}
       onOpenChange={setOpen}
       title="Add a note"
-      triggerClassName={buttonClass("ghost", "min-h-10 shrink-0 px-3")}
+      triggerClassName={buttonClass("ghost", "size-11 shrink-0 px-0")}
       trigger={
         <>
-          <Plus size={16} /> Add note
+          <Plus size={20} aria-hidden />
+          <span className="sr-only">Add a note</span>
         </>
       }
     >

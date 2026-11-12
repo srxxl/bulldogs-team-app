@@ -4,8 +4,8 @@ import { useActionState, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { Ballot } from "@/lib/votes";
 import { submitBallot } from "@/server/actions/votes";
-import { Avatar } from "./avatar";
 import { FormMessage, SubmitButton } from "./forms";
+import { PlayerFace } from "./player-face";
 
 type Candidate = {
   id: string;
@@ -44,6 +44,8 @@ export function VoteForm({
         <input key={s.key} type="hidden" name={s.key} value={picks[i] ?? ""} />
       ))}
 
+      <p className="text-sm text-ink/70">Tap your 3-vote player first, then 2, then 1.</p>
+
       {/* your 3, 2 and 1 across the top, filling in as you tap */}
       <div className="space-y-3">
         <ol className="grid grid-cols-3 gap-2">
@@ -57,11 +59,11 @@ export function VoteForm({
                   c ? "bg-chalk" : "border-2 border-dashed border-navy/20",
                 )}
               >
-                <span className="display-num text-5xl leading-none font-black text-red">{s.points}</span>
+                <span className="display-num text-5xl leading-none font-black text-ink">{s.points}</span>
                 {c ? (
                   <>
-                    <Avatar name={c.name} src={c.image} size={40} />
-                    <span className="w-full truncate text-sm font-semibold">{c.name.split(" ")[0]}</span>
+                    <PlayerFace name={c.name} image={c.image} number={c.guernsey} size={40} />
+                    <span className="mt-1.5 w-full truncate text-sm font-semibold">{c.name.split(" ")[0]}</span>
                   </>
                 ) : (
                   <span className="grid min-h-[4.25rem] place-items-center text-sm text-ink/50">Pick a player</span>
@@ -77,7 +79,6 @@ export function VoteForm({
       </div>
 
       <div>
-        <p className="mb-3 text-sm text-ink/70">Tap your 3-vote player first, then 2, then 1.</p>
         <ul className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
           {candidates.map((c) => {
             const rank = picks.indexOf(c.id);
@@ -93,11 +94,10 @@ export function VoteForm({
                     !c.played && rank === -1 && "opacity-70",
                   )}
                 >
-                  <Avatar name={c.name} src={c.image} size={52} />
-                  <span className="w-full truncate text-sm font-semibold">{c.name.split(" ")[0]}</span>
-                  {c.guernsey != null && <span className="text-xs opacity-60">#{c.guernsey}</span>}
+                  <PlayerFace name={c.name} image={c.image} number={c.guernsey} size={52} />
+                  <span className="mt-2 w-full truncate text-sm font-semibold">{c.name.split(" ")[0]}</span>
                   {rank !== -1 && (
-                    <span className="display-num absolute top-1.5 right-2 text-3xl font-black text-red">
+                    <span className="display-num absolute top-1.5 right-2 text-3xl font-black text-white">
                       {3 - rank}
                     </span>
                   )}

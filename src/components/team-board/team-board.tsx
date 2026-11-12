@@ -31,6 +31,15 @@ const SLOT_LABEL = new Map<string, string>([
   ...EMERGENCY_SLOTS.map((s) => [s, `Emergency ${s.slice(1)}`] as [string, string]),
 ]);
 const STATUS_ORDER = { yes: 0, null: 1, no: 2 } as const;
+/**
+ * The players not on the team, in a row each: who's out, who hasn't said yet (TBC), and who said they're in. The bar
+ * sits above the ground, so "In" comes last, nearest the oval.
+ */
+const POOL_GROUPS = [
+  ["no", "Out"],
+  ["null", "TBC"],
+  ["yes", "In"],
+] as const;
 
 /**
  * The team board: a top-down oval with players on their positions.
@@ -155,21 +164,11 @@ export function TeamBoard({
     <div className="space-y-5">
       {editable && (
         <div className="space-y-2">
-          {/* the bar above the ground: who's not picked on the left (drop players here to take them off), the
-              buttons on the right */}
-          <PoolDrop className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 bg-chalk px-4 py-3">
-            {/* a phone gives the players the whole row, and the buttons wrap underneath */}
-            <div className="flex min-w-0 basis-full items-center gap-3 md:basis-0 md:flex-1">
-              <h3 className="shrink-0 text-xl font-bold text-navy">Not picked</h3>
-              <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
-                {pool.map((p) => (
-                  <li key={p.id} className="shrink-0">
-                    <PoolToken player={p} selected={selected === p.id} onTap={tapPlayer} />
-                  </li>
-                ))}
-                {pool.length === 0 && <li className="self-center text-sm text-ink/50">Everyone's placed.</li>}
-              </ul>
-            </div>
+          {/* how it works on the left, the buttons on the right; on a phone the buttons wrap underneath */}
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <p className="min-w-0 flex-1 basis-60 px-1 text-sm text-ink/60">
+              Drag players onto the ground, or tap a player and then tap a spot.
+            </p>
             <div className="flex shrink-0 gap-2">
               <Button variant="outline" onClick={fill}>
                 <Sparkles size={16} /> Auto-fill
@@ -178,6 +177,29 @@ export function TeamBoard({
                 <Eraser size={16} /> Clear
               </Button>
             </div>
+          </div>
+          {/* the bar above the ground: who's not on the team, out, TBC and in (drop players here to take them off) */}
+          <PoolDrop className="grid gap-1 bg-chalk px-4 py-3">
+            {pool.length === 0 ? (
+              <p className="py-2 text-sm text-ink/50">Everyone's placed.</p>
+            ) : (
+              POOL_GROUPS.map(([status, title]) => {
+                const group = pool.filter((p) => (p.status ?? "null") === status);
+                if (group.length === 0) return null;
+                return (
+                  <div key={status} className="flex min-w-0 items-center gap-3">
+                    <h3 className="w-16 shrink-0 text-lg leading-tight font-bold text-navy">{title}</h3>
+                    <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
+                      {group.map((p) => (
+                        <li key={p.id} className="shrink-0">
+                          <PoolToken player={p} selected={selected === p.id} onTap={tapPlayer} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })
+            )}
           </PoolDrop>
           {/* changes save themselves: "Saving…" only while one is on its way, and anything that needs saying */}
           {(pending || dirty || message) && (
@@ -232,7 +254,7 @@ export function TeamBoard({
           ] as const
         ).map(([title, slots]) => (
           <div key={title}>
-            <h3 className="mb-2 px-1 text-lg font-bold text-white">{title}</h3>
+            <h3 className="mb-2 px-1 text-lg font-bold text-navy">{title}</h3>
             <div className={cn("grid gap-2", slots.length === 4 ? "grid-cols-4" : "grid-cols-2")}>
               {slots.map((s) => (
                 <BenchSpot
@@ -249,10 +271,6 @@ export function TeamBoard({
           </div>
         ))}
       </div>
-
-      {editable && (
-        <p className="text-sm text-ink/60">Drag players onto the ground, or tap a player and then tap a spot.</p>
-      )}
     </div>
   );
 
@@ -374,7 +392,7 @@ function Stander({
           name={player.name}
           src={player.image}
           size="css"
-          className="size-7 text-[0.72rem] ring-2 ring-white sm:size-[38px] sm:text-base lg:size-12 lg:text-xl"
+          className="size-9 bg-powder text-base text-navy ring-2 ring-white sm:size-12 sm:text-xl lg:size-16 lg:text-[1.75rem]"
         />
         {player.guernsey != null && <span className="board-number">{player.guernsey}</span>}
       </span>
@@ -426,11 +444,11 @@ function BenchSpot({
               name={player.name}
               src={player.image}
               size="css"
-              className="size-8 text-sm lg:size-10 lg:text-base"
+              className="size-10 bg-powder text-base text-navy lg:size-12 lg:text-lg"
             />
             {player.guernsey != null && <span className="board-number">{player.guernsey}</span>}
           </span>
-          <span className="mt-1.5 max-w-16 truncate text-[11px] font-semibold text-white lg:mt-2 lg:max-w-20 lg:text-[13px]">
+          <span className="mt-1.5 max-w-16 truncate text-[11px] font-semibold text-ink lg:mt-2 lg:max-w-20 lg:text-[13px]">
             {player.name.split(" ")[0]}
           </span>
         </button>
@@ -439,7 +457,7 @@ function BenchSpot({
           type="button"
           onClick={() => onTapSlot(id)}
           aria-label={`${label}, empty`}
-          className="size-full min-h-14 rounded-xl text-xs font-bold text-white/40"
+          className="size-full min-h-14 rounded-xl text-xs font-bold text-ink/40"
         >
           {id}
         </button>
@@ -494,7 +512,7 @@ function Chip({ player, lifted }: { player: BoardPlayer; lifted?: boolean }) {
   return (
     <span
       className={cn(
-        "grid w-16 justify-items-center gap-0.5 rounded-2xl bg-white px-1 pt-1.5 pb-1 text-center text-ink",
+        "grid w-[4.5rem] justify-items-center gap-0.5 rounded-2xl bg-white px-1 pt-1.5 pb-1 text-center text-ink",
         lifted && "rotate-3 shadow-stamp",
       )}
     >
@@ -502,8 +520,9 @@ function Chip({ player, lifted }: { player: BoardPlayer; lifted?: boolean }) {
         <Avatar
           name={player.name}
           src={player.image}
-          size={34}
+          size={40}
           className={cn(
+            "bg-powder text-navy",
             status === "no" && "opacity-45 grayscale",
             status === "null" && "outline-2 outline-offset-2 outline-navy/40 outline-dashed",
           )}

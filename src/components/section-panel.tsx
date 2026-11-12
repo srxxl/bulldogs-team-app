@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** A titled white panel on a detail page, with an optional action (e.g. "Add note") at the top right. */
+/** A titled white panel on a detail page, with an optional action (e.g. the plus that adds a note) at the top right. */
 export function SectionPanel({
   id,
   title,

@@ -61,6 +61,15 @@ export function relativeDay(d: Date, now = new Date()): string {
   return diff > 0 ? `In ${diff} days` : `${-diff} days ago`;
 }
 
+/** Days of this Perth week gone, counting today: 1 on Monday, 7 on Sunday. */
+export const perthDayOfWeek = (now = new Date()) => ((inPerth(now).getDay() + 6) % 7) + 1;
+
+/** "4 days left" in this Perth week, counting today; "Last day" on Sunday. */
+export function daysLeftLabel(now = new Date()): string {
+  const left = 8 - perthDayOfWeek(now);
+  return left === 1 ? "Last day" : `${left} days left`;
+}
+
 /** Perth weekday (0 = Sunday) for a date. */
 export const perthWeekday = (d: Date) => inPerth(d).getDay();
 

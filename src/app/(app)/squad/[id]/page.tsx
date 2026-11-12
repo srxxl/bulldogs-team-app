@@ -21,18 +21,10 @@ export default async function PlayerPage({ params }: PageProps<"/squad/[id]">) {
   if (!p) notFound();
 
   const isCoach = p.role === "coach";
-  const positions = [p.position, p.secondaryPosition]
-    .filter((x) => x !== null)
-    .map(positionLabel)
-    .join(" / ");
+  const positions = positionLabel(p.position);
   const subtitle = isCoach ? "Coach" : p.role === "captain" ? `${ROLE_LABEL.captain}, ${positions}` : positions;
 
-  const facts = [
-    ["Years playing", p.yearsPlaying != null ? String(p.yearsPlaying) : null],
-    ["Footy hero", p.footyHero],
-    ["Pre-game song", p.preGameSong],
-    ["Off the field", p.occupation],
-  ].filter((f): f is [string, string] => !!f[1]);
+  const facts = [["Pre-game song", p.preGameSong]].filter((f): f is [string, string] => !!f[1]);
 
   return (
     // grows out of the player's card in the squad when you open it, and back into it when you go back

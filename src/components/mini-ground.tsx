@@ -6,46 +6,47 @@ const H = GROUND_M.height;
 const SIDE = GROUND_LABEL_ROOM;
 const PAD = 4;
 
+/** A player on the mini ground: their initials, and their guernsey number if they have one. */
+export type MiniPlayer = { initials: string; number: number | null };
+
 /**
- * The team board in miniature: the whiteboard ground (GroundLines) with a magnet per position. With `labels`,
- * each picked spot shows the player's initials (yours in red), like a tiny team sheet; without, they're plain
- * dots and yours gets a "You" tag. Empty spots are dashed rings.
+ * The team board in miniature, styled like the big board: the whiteboard ground (GroundLines) with a powder face per
+ * picked position, white-ringed, with the player's initials and their guernsey number in red over the bottom edge.
+ * Your spot gets a red ring round it. Empty spots are dashed rings.
  */
 export function MiniGround({
   id,
   players,
   mine,
-  labels,
   className,
 }: {
   /** Unique on the page: names the ground's clip. */
   id: string;
-  /** Initials by slot id, for the spots with someone in them. */
-  players: Record<string, string>;
+  /** By slot id, for the spots with someone in them. */
+  players: Record<string, MiniPlayer>;
   /** Your slot, if you're on the ground. */
   mine?: string;
-  labels?: boolean;
   className?: string;
 }) {
   const at = (s: { x: number; y: number }) => {
     const p = sideways(s);
     return { cx: p.x * W, cy: p.y * H };
   };
-  const me = FIELD_SLOTS.find((s) => s.id === mine);
-  const r = labels ? 7.6 : 4.4;
+  // about the size of a face on the big board, against the same ground
+  const r = 7.6;
   return (
     <svg viewBox={`${-SIDE} ${-PAD} ${W + SIDE * 2} ${H + PAD * 2}`} className={className} aria-hidden>
       <GroundLines id={id} />
       {FIELD_SLOTS.map((s) => {
         const { cx, cy } = at(s);
-        const isMe = s.id === mine;
-        if (!players[s.id])
+        const player = players[s.id];
+        if (!player)
           return (
             <circle
               key={s.id}
               cx={cx}
               cy={cy}
-              r={labels ? 6.5 : 4}
+              r={r - 1}
               fill="none"
               className="stroke-navy/40"
               strokeWidth={1}
@@ -54,54 +55,33 @@ export function MiniGround({
           );
         return (
           <g key={s.id}>
-            {/* a navy magnet, red for you */}
-            <circle cx={cx} cy={cy + 0.9} r={r} className="fill-ink/20" />
-            <circle
-              cx={cx}
-              cy={cy}
-              r={isMe && !labels ? r + 1 : r}
-              className={isMe ? "fill-red stroke-white" : "fill-navy stroke-white"}
-              strokeWidth={1}
-            />
-            {labels && (
+            {s.id === mine && <circle cx={cx} cy={cy} r={r + 2} fill="none" className="stroke-red" strokeWidth={1.6} />}
+            <circle cx={cx} cy={cy} r={r} className="fill-powder stroke-white" strokeWidth={1.2} />
+            <text
+              x={cx}
+              y={cy + 2.2}
+              textAnchor="middle"
+              className="fill-navy"
+              style={{ font: "800 6.6px var(--font-display)" }}
+            >
+              {player.initials}
+            </text>
+            {player.number != null && (
               <text
                 x={cx}
-                y={cy + 2.6}
+                y={cy + r + 2.4}
                 textAnchor="middle"
-                className="fill-white"
-                style={{ font: "800 7.4px var(--font-display)" }}
+                className="fill-red stroke-white"
+                strokeWidth={1.6}
+                paintOrder="stroke fill"
+                style={{ font: "900 6.4px var(--font-display)" }}
               >
-                {players[s.id]}
+                {player.number}
               </text>
             )}
           </g>
         );
       })}
-      {/* without names, a tag on your spot */}
-      {me &&
-        !labels &&
-        (() => {
-          const { cx, cy } = at(me);
-          const top = cy - 19;
-          return (
-            <g>
-              <rect x={cx - 11} y={top} width={22} height={11} rx={5.5} className="fill-red" />
-              <path
-                d={`M${cx - 2.4} ${top + 10.5} L${cx} ${top + 13.2} L${cx + 2.4} ${top + 10.5} Z`}
-                className="fill-red"
-              />
-              <text
-                x={cx}
-                y={top + 7.8}
-                textAnchor="middle"
-                className="fill-white"
-                style={{ font: "700 6.6px var(--font-sans)" }}
-              >
-                You
-              </text>
-            </g>
-          );
-        })()}
     </svg>
   );
 }

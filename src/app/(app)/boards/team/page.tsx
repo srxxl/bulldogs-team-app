@@ -28,7 +28,7 @@ export default async function TeamWeekPage({ searchParams }: PageProps<"/boards/
     <div className="max-w-2xl space-y-6">
       <header className="rounded-[28px] bg-white p-5 md:p-7">
         <div className="flex items-start gap-3">
-          <BackButton href="/boards/fitness#weeks" to="your weeks" className="text-navy" />
+          <BackButton href="/boards#weeks" to="your weeks" className="text-navy" />
           <div className="min-w-0 flex-1">
             <h1 className="text-3xl font-bold text-navy">Week of {formatDateOnly(week)}</h1>
             <p className="text-sm text-ink/60">

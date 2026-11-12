@@ -23,8 +23,8 @@ export default async function GameTilePage({ params }: PageProps<"/fixture/[id]/
 
   return (
     <Morph name={morphName.gameTile(id, tile)}>
-      <section className="rounded-[28px] bg-white p-5 md:p-7">
-        <div className="mb-4 flex items-start gap-3">
+      <section className="relative rounded-[28px] bg-white p-5 md:p-7">
+        <div className="mb-4 flex items-center gap-3">
           {/* back to this tile on the game page, not the top of it */}
           <BackButton
             href={`/fixture/${id}#${morphName.gameTile(id, tile)}`}
@@ -32,13 +32,7 @@ export default async function GameTilePage({ params }: PageProps<"/fixture/[id]/
             className="text-navy"
           />
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold text-navy">
-              {page.title}
-              {page.meta != null && (
-                <span className="ml-2 font-sans text-base font-medium text-ink/50">{page.meta}</span>
-              )}
-            </h1>
-            <p className="text-sm text-ink/60">{[data.ev.round, data.ev.title].filter(Boolean).join(", ")}</p>
+            <h1 className="text-3xl font-bold text-navy">{page.title}</h1>
           </div>
           {page.action}
         </div>

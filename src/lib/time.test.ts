@@ -1,5 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { formatTime, fromLocalInput, perthAt, perthWeekStart, relativeDay, seasonStart, toLocalInput } from "./time";
+import {
+  daysLeftLabel,
+  formatTime,
+  fromLocalInput,
+  perthAt,
+  perthDayOfWeek,
+  perthWeekStart,
+  relativeDay,
+  seasonStart,
+  toLocalInput,
+} from "./time";
 
 describe("time", () => {
   it("starts the week on Monday in Perth", () => {
@@ -9,6 +19,19 @@ describe("time", () => {
     expect(perthWeekStart(new Date("2026-11-15T15:30:00Z"))).toBe("2026-11-09");
     // 4:10pm Sunday UTC is already 12:10am Monday in Perth: a new week
     expect(perthWeekStart(new Date("2026-11-15T16:10:00Z"))).toBe("2026-11-16");
+  });
+
+  it("counts the days of the week gone in Perth, today included", () => {
+    expect(perthDayOfWeek(new Date("2026-11-09T01:00:00Z"))).toBe(1); // Monday
+    expect(perthDayOfWeek(new Date("2026-11-12T04:00:00Z"))).toBe(4); // Thursday
+    expect(perthDayOfWeek(new Date("2026-11-15T15:30:00Z"))).toBe(7); // 11:30pm Sunday in Perth
+    expect(perthDayOfWeek(new Date("2026-11-15T16:10:00Z"))).toBe(1); // already Monday in Perth
+  });
+
+  it("says how many days of the week are left", () => {
+    expect(daysLeftLabel(new Date("2026-11-09T01:00:00Z"))).toBe("7 days left"); // Monday
+    expect(daysLeftLabel(new Date("2026-11-12T04:00:00Z"))).toBe("4 days left"); // Thursday
+    expect(daysLeftLabel(new Date("2026-11-15T04:00:00Z"))).toBe("Last day"); // Sunday
   });
 
   it("starts the season at midnight on 1 January in Perth", () => {

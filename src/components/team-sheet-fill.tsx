@@ -1,13 +1,12 @@
 import { cn } from "@/lib/cn";
 import { TEAM_SHEET } from "@/lib/positions";
-import { teamSheetMessage } from "@/lib/team-sheet";
 
 const MARKS = [TEAM_SHEET.minimum, TEAM_SHEET.side, TEAM_SHEET.full];
 
 /**
  * How full a game's team sheet is: a slot per place up to the 22 on a team sheet, filled red for each player
  * who's said they're in, the next one needed outlined in red. The minimum to name a team, a full side and
- * a full team sheet are marked underneath, with a line saying where we're at.
+ * a full team sheet are marked underneath.
  */
 export function TeamSheetFill({ yes }: { yes: number }) {
   return (
@@ -50,7 +49,6 @@ export function TeamSheetFill({ yes }: { yes: number }) {
           ))}
         </div>
       </div>
-      <figcaption className="mt-3 text-white/90">{teamSheetMessage(yes)}</figcaption>
     </figure>
   );
 }

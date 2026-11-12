@@ -12,7 +12,8 @@ import { buttonClass } from "./ui";
 
 /**
  * A game's timeline from arriving to bounce down, running top to bottom. On game day the step that's on now is lit up (it moves on by
- * itself). Skips, coaches and admins can change it for this game, or put it back to the usual one.
+ * itself). Skips, coaches and admins can change it for this game, or put it back to the usual one, from a pencil
+ * in the card's top-right corner: the nearest positioned ancestor must be the card.
  */
 export function GameTimeline({
   eventId,
@@ -42,8 +43,18 @@ export function GameTimeline({
 
   return (
     <div>
+      {canEdit && (
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          aria-label="Change the timeline for this game"
+          className="absolute top-3 right-3 z-20 grid size-11 place-items-center rounded-xl text-navy hover:bg-mist"
+        >
+          <Pencil size={18} aria-hidden />
+        </button>
+      )}
       {/* top to bottom, ending at bounce: the time, then a dot on the track, then what's on */}
-      <ol>
+      <ol className="relative z-10">
         {scheduled(steps, bounce).map((s, i) => {
           const first = i === 0;
           const last = i === steps.length - 1;
@@ -97,19 +108,7 @@ export function GameTimeline({
           );
         })}
       </ol>
-      {canEdit && (
-        // a footer row under the steps, like a training session's Add to calendar and Edit
-        <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-ink/10 pt-2 text-sm">
-          <button
-            type="button"
-            onClick={() => setEditing(true)}
-            className="inline-flex min-h-10 items-center gap-1.5 rounded-xl px-2 font-semibold text-navy hover:bg-mist"
-          >
-            <Pencil size={14} aria-hidden /> Change for this game
-          </button>
-          {custom && <span className="text-ink/55">Changed from the usual timeline</span>}
-        </div>
-      )}
+      {canEdit && custom && <p className="mt-2 text-sm text-ink/55">Changed from the usual timeline</p>}
     </div>
   );
 }
@@ -154,7 +153,7 @@ function TimelineEditor({
     });
 
   return (
-    <div className="space-y-3">
+    <div className="relative z-10 space-y-3">
       <p className="text-sm text-ink/60">Bounce is at {formatTime(bounce)}. Times are for this game only.</p>
       <ul className="space-y-2">
         {rows.map((r, i) => (

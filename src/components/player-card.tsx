@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { positionLabel } from "@/lib/positions";
 import { leaderBadge } from "@/lib/roles";
 import type { SquadMember } from "@/server/queries/squad";
 import { Morph, morphName } from "./morph";
@@ -57,14 +56,6 @@ export function PlayerCard({
           <p className="truncate font-display text-xl font-bold leading-tight text-navy">
             {player.guernsey != null && <span className="sr-only">Number {player.guernsey}, </span>}
             {player.displayName}
-          </p>
-          <p className="text-sm text-ink/60">
-            {leader === "Coach"
-              ? "Coach"
-              : [player.position, player.secondaryPosition]
-                  .filter((p) => p !== null)
-                  .map(positionLabel)
-                  .join(" / ")}
           </p>
         </div>
       </Link>

@@ -28,8 +28,8 @@ export async function AdminSettings() {
   const connected = playHqConfig() !== null;
 
   return (
-    <section aria-label="Running the app" className="space-y-4">
-      <RedRule as="h2">Running the app</RedRule>
+    <section aria-label="Admin" className="space-y-4">
+      <RedRule as="h2">Admin</RedRule>
       <div className="grid gap-6 lg:grid-cols-2">
         <Panel className="lg:col-span-2">
           <SectionTitle>

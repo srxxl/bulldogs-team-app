@@ -42,7 +42,7 @@ export function WinLoss({ row }: { row: LadderRow }) {
       {row.played === 0 ? (
         <p className="text-sm text-ink/60">No games yet.</p>
       ) : (
-        <div className="flex h-5 gap-0.5" role="img" aria-label={`${row.played} games: ${summary}`}>
+        <div className="flex h-3 gap-0.5" role="img" aria-label={`${row.played} games: ${summary}`}>
           {parts.map((p) => (
             <div
               key={p.label}

@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
-import { Avatar } from "@/components/avatar";
 import { GameTile } from "@/components/game-tile";
 import { VoteRows } from "@/components/game-votes";
 import { MiniGround } from "@/components/mini-ground";
 import { morphName } from "@/components/morph";
+import { PlayerFace } from "@/components/player-face";
 import { RsvpButtons } from "@/components/rsvp-buttons";
 import { clubGuernsey, teamSlug } from "@/lib/club-colours";
 import { cn } from "@/lib/cn";
@@ -102,7 +102,7 @@ function TileFor({
       );
     }
 
-    // the ground shrunk down: who's where (initials when it's big), you in red
+    // the ground shrunk down, like the big board: who's where, with their numbers, and you ringed in red
     case "team": {
       const initials = (name: string) =>
         name
@@ -111,10 +111,10 @@ function TileFor({
           .map((w) => w[0]?.toUpperCase())
           .join("");
       const players = Object.fromEntries(
-        FIELD_SLOTS.filter((s) => data.lineup[s.id]).map((s) => [
-          s.id,
-          initials(data.byId.get(data.lineup[s.id])?.displayName ?? "?"),
-        ]),
+        FIELD_SLOTS.filter((s) => data.lineup[s.id]).map((s) => {
+          const p = data.byId.get(data.lineup[s.id]);
+          return [s.id, { initials: initials(p?.displayName ?? "?"), number: p?.guernsey ?? null }];
+        }),
       );
       const mySlot = Object.entries(data.lineup).find(([, userId]) => userId === me.id)?.[0];
       // only what the ground can't show: nobody picked yet, or you're off it
@@ -132,7 +132,6 @@ function TileFor({
             id={`ground-${ev.id}`}
             players={players}
             mine={mySlot}
-            labels={big}
             className={cn("mx-auto mt-1 block w-full", big ? "max-h-72" : "max-h-32")}
           />
           {note && <Line big={big}>{note}</Line>}
@@ -145,7 +144,8 @@ function TileFor({
       if (big)
         return (
           <GameTile {...common} title="Game day">
-            <div className="relative z-10 mt-2">
+            {/* not positioned, so the timeline's pencil sits in the tile's corner */}
+            <div className="mt-2">
               <TimelineBody data={data} />
             </div>
           </GameTile>
@@ -206,7 +206,7 @@ function TileFor({
             <ul className="mt-1 divide-y divide-ink/10">
               {shown.map((n) => (
                 <li key={n.id} className="flex min-w-0 gap-3 py-2 first:pt-0 last:pb-0">
-                  <Avatar name={n.preferredName || n.name} src={n.image} size={big ? 36 : 28} />
+                  <PlayerFace name={n.preferredName || n.name} image={n.image} size={big ? 36 : 28} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-display text-lg leading-tight font-bold text-ink">{n.title}</p>
                     <p className={cn("text-sm text-ink/60", big ? "line-clamp-2" : "truncate")}>
@@ -299,19 +299,13 @@ function TileFor({
               {faces
                 ? faces.map((f) => (
                     <li key={f.id} className="grid min-w-0 justify-items-center gap-1">
-                      <span className="relative">
-                        <Avatar name={f.name} src={f.image} size={big ? 56 : 40} />
-                        <span
-                          className={cn(
-                            "absolute -right-1 -bottom-1 grid place-items-center rounded-full border-2 border-white bg-red px-1 font-bold text-white tabular-nums",
-                            big ? "h-6 min-w-6 text-[13px]" : "h-5 min-w-5 text-[11px]",
-                          )}
-                        >
+                      {/* your 3, 2 and 1, the votes in navy before each first name */}
+                      <PlayerFace name={f.name} image={f.image} size={big ? 56 : 40} />
+                      <span className={cn("truncate font-semibold", big ? "max-w-24 text-sm" : "max-w-16 text-xs")}>
+                        <span className={cn("font-display font-black text-navy", big ? "text-lg" : "text-sm")}>
                           {f.badge}
                         </span>
-                      </span>
-                      <span className={cn("truncate font-semibold", big ? "max-w-20 text-sm" : "max-w-14 text-xs")}>
-                        {f.name.split(" ")[0]}
+                        <span className="sr-only"> {f.badge === 1 ? "vote" : "votes"} for</span> {f.name.split(" ")[0]}
                       </span>
                     </li>
                   ))

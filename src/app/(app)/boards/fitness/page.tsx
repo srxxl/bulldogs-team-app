@@ -2,20 +2,19 @@ import { Check, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import { AddActivitySheet, RemoveActivityButton } from "@/components/activity-picker";
 import { BackButton } from "@/components/back-button";
-import { HoopRing } from "@/components/hoop-ring";
+import { HoopBar } from "@/components/hoop-bar";
 import { Morph, morphName } from "@/components/morph";
 import { DoneSheet, UndoDoneButton } from "@/components/pin-actions";
 import { PinDoneList } from "@/components/pin-done";
 import { EmptyState } from "@/components/ui";
-import { YourWeeks } from "@/components/your-weeks";
 import { BOARDS } from "@/lib/boards";
 import { cn } from "@/lib/cn";
-import { currentStreak, hoop } from "@/lib/hoops";
+import { hoop } from "@/lib/hoops";
 import { canPickPins } from "@/lib/roles";
-import { formatDateOnly, perthWeekStart } from "@/lib/time";
+import { daysLeftLabel, formatDateOnly, perthWeekStart } from "@/lib/time";
 import { formatDistance, formatDuration, formatPace } from "@/lib/workout";
 import { requireMember } from "@/server/auth/session";
-import { getMyHoopWeeks, getPins, getWeekDone, getWeekPicks } from "@/server/queries/content";
+import { getPins, getWeekDone, getWeekPicks } from "@/server/queries/content";
 
 export const metadata: Metadata = { title: "Fitness" };
 
@@ -28,21 +27,16 @@ export default async function FitnessPage() {
   const me = await requireMember();
   const week = perthWeekStart();
   const planner = canPickPins(me);
-  const [picks, done, hoops, saved] = await Promise.all([
+  const [picks, done, saved] = await Promise.all([
     getWeekPicks(week),
     getWeekDone(week),
-    getMyHoopWeeks(me.id, week),
     planner ? getPins("fitness") : [],
   ]);
   const mine = done.filter((d) => d.userId === me.id);
   const ring = hoop({ picks: picks.map((p) => ({ pinId: p.id, board: p.board })), mine });
-  const streak = currentStreak(hoops.weeks, week);
   const logOf = (id: string) => mine.find((m) => m.pinId === id) ?? null;
   const ordered = [...picks.filter((p) => !logOf(p.id)), ...picks.filter((p) => logOf(p.id))];
   const b = BOARDS.fitness;
-
-  const headline =
-    picks.length === 0 ? "Nothing picked yet" : ring.closed ? "Complete" : `${ring.done} of ${ring.total} done`;
 
   return (
     <div className="space-y-6">
@@ -51,18 +45,11 @@ export default async function FitnessPage() {
           <div className="flex items-center gap-3">
             <BackButton href="/boards" to="fitness and nutrition" />
             <p className="text-sm font-semibold text-white/70">Week of {formatDateOnly(week)}</p>
+            <p className="ml-auto text-sm font-semibold text-white/70">{daysLeftLabel()}</p>
           </div>
-          <div className="mt-5 flex items-center gap-5">
-            <HoopRing total={ring.total} done={ring.done} size={104} tone="dark" />
-            <div className="min-w-0">
-              <h1 className="text-6xl leading-[0.9] font-black md:text-7xl">Fitness</h1>
-              <p className="mt-2 font-display text-2xl font-bold text-white/85">
-                {headline}
-                {streak > 0 && (
-                  <span className="ml-2 font-sans text-sm font-semibold text-white/65">{streak} week streak</span>
-                )}
-              </p>
-            </div>
+          <h1 className="mt-5 text-6xl leading-[0.9] font-black md:text-7xl">This week</h1>
+          <div className="mt-4">
+            <HoopBar total={ring.total} done={ring.done} />
           </div>
           {planner && (
             <div className="mt-5">
@@ -168,8 +155,6 @@ export default async function FitnessPage() {
           })}
         </ul>
       )}
-
-      <YourWeeks weeks={hoops.weeks} thisWeek={week} />
     </div>
   );
 }

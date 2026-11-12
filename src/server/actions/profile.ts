@@ -17,12 +17,8 @@ const profileSchema = z.object({
   preferredName: text(40),
   guernsey: int(1, 99, "Numbers go from 1 to 99"),
   position: z.enum(positionEnum.enumValues),
-  secondaryPosition: z.preprocess(blank, z.enum(positionEnum.enumValues).optional()),
   bio: text(600),
-  yearsPlaying: int(0, 60, "That's a lot of years"),
-  footyHero: text(80),
   preGameSong: text(80),
-  occupation: text(80),
 });
 
 export async function updateProfile(_prev: unknown, formData: FormData): Promise<ActionResult> {
@@ -35,7 +31,6 @@ export async function updateProfile(_prev: unknown, formData: FormData): Promise
   const values = {
     ...parsed.data,
     guernsey: parsed.data.guernsey ?? null,
-    secondaryPosition: parsed.data.secondaryPosition ?? null,
     ...(photo && { photoUrl: photo.url }),
   };
   try {
