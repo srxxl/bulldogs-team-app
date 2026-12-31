@@ -22,22 +22,22 @@ export default async function GameTilePage({ params }: PageProps<"/fixture/[id]/
   const page = tilePage(tile, data);
 
   return (
-    <Morph name={morphName.gameTile(id, tile)}>
-      <section className="relative rounded-[28px] bg-white p-5 md:p-7">
-        <div className="mb-4 flex items-center gap-3">
-          {/* back to this tile on the game page, not the top of it */}
-          <BackButton
-            href={`/fixture/${id}#${morphName.gameTile(id, tile)}`}
-            to={data.ev.title}
-            className="text-navy"
-          />
-          <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold text-navy">{page.title}</h1>
-          </div>
-          {page.action}
-        </div>
-        {page.body}
-      </section>
-    </Morph>
+    <>
+      {/* the title on the page, like the Fitness hub's, with the way back beside it */}
+      <header className="mb-6 flex items-center gap-3 md:mb-8">
+        {/* back to this tile on the game page, not the top of it */}
+        <BackButton
+          href={`/fixture/${id}#${morphName.gameTile(id, tile)}`}
+          to={data.ev.title}
+          className="bg-white text-navy hover:bg-mist"
+        />
+        <h1 className="min-w-0 flex-1 text-6xl leading-[0.85] font-black text-red md:text-8xl">{page.title}</h1>
+        {page.action}
+      </header>
+      {/* the tile on the game page grows into this card */}
+      <Morph name={morphName.gameTile(id, tile)}>
+        <section className="rounded-[28px] bg-white p-5 md:p-7">{page.body}</section>
+      </Morph>
+    </>
   );
 }

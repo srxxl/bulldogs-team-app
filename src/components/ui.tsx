@@ -10,7 +10,7 @@ import { HomeMascot } from "./mascot/home-mascot";
 export function TitleRow({ children }: { children: ReactNode }) {
   return (
     <div data-title-row className="relative flex min-w-0 flex-1 items-end">
-      <h1 className="min-w-0 text-5xl font-extrabold leading-[0.9] text-navy md:text-7xl">{children}</h1>
+      <h1 className="min-w-0 text-6xl leading-[0.85] font-black text-red md:text-8xl">{children}</h1>
       {/* room beside the title for the dog to settle in */}
       <span aria-hidden className="w-28 shrink-0 md:w-36" />
       <div className="absolute inset-x-0 bottom-0 z-10">
@@ -42,7 +42,7 @@ export function Panel({ className, ...props }: ComponentProps<"section">) {
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-4 flex items-baseline justify-between gap-3">
-      <h2 className="text-3xl font-bold text-navy">{children}</h2>
+      <h2 className="text-3xl font-bold text-ink">{children}</h2>
       {action}
     </div>
   );
@@ -60,7 +60,7 @@ export function RedRule({
   return (
     <Tag
       className={cn(
-        "flex items-center gap-3.5 font-display text-2xl font-bold text-navy after:h-0.5 after:flex-1 after:rounded-full after:bg-red",
+        "flex items-center gap-3.5 font-display text-2xl font-bold text-ink after:h-0.5 after:flex-1 after:rounded-full after:bg-red",
         className,
       )}
       {...props}
@@ -110,7 +110,7 @@ export function Chip({ className, ...props }: ComponentProps<"span">) {
 export function EmptyState({ title, children }: { title: string; children?: ReactNode }) {
   return (
     <div className="rounded-[28px] border-2 border-dashed border-navy/20 p-8 text-center">
-      <p className="font-display text-2xl font-bold text-navy">{title}</p>
+      <p className="font-display text-2xl font-bold text-ink">{title}</p>
       {children && <div className="mx-auto mt-2 max-w-md text-sm text-ink/70">{children}</div>}
     </div>
   );

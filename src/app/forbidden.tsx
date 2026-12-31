@@ -4,7 +4,7 @@ export default function Forbidden() {
   return (
     <main className="grid min-h-dvh place-items-center px-6 text-center">
       <div>
-        <h1 className="text-6xl font-extrabold text-navy">Not for this account</h1>
+        <h1 className="text-6xl font-extrabold text-ink">Not for this account</h1>
         <p className="mt-3 text-ink/70">
           This part of the app is only open to certain roles. Ask your team admin if you think you need it.
         </p>

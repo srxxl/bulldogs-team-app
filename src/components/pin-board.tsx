@@ -10,7 +10,8 @@ import { EmptyState } from "./ui";
 type Pin = Awaited<ReturnType<typeof getPins>>[number];
 
 // Text-only pins rotate through tones so the board reads like a real wall, not a grid of clones.
-const TONES = ["bg-white text-ink", "bg-powder text-navy", "bg-navy text-white", "bg-mist text-ink"];
+// Light tones only: navy is kept for the one hero block and the buttons on a page.
+const TONES = ["bg-white text-ink", "bg-powder text-ink", "bg-mist text-ink"];
 const toneFor = (id: string) => TONES[[...id].reduce((a, c) => a + c.charCodeAt(0), 0) % TONES.length];
 
 const hostOf = (url: string) => {
@@ -52,7 +53,7 @@ export function PinBoard({ pins, me, empty }: { pins: Pin[]; me: Me; empty: { ti
                   {p.tag}
                 </span>
               )}
-              <h3 className={cn("font-display text-2xl font-bold leading-tight", !dark && "text-navy")}>{p.title}</h3>
+              <h3 className={cn("font-display text-2xl font-bold leading-tight", !dark && "text-ink")}>{p.title}</h3>
               {p.body && (
                 <p className={cn("mt-2 whitespace-pre-line text-sm", dark ? "text-white/85" : "text-ink/80")}>
                   {p.body}

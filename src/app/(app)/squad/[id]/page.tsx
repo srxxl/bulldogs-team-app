@@ -61,7 +61,7 @@ export default async function PlayerPage({ params }: PageProps<"/squad/[id]">) {
         </div>
         <div className="flex flex-col p-6 md:p-10">
           <p className="text-sm font-semibold text-red">{subtitle}</p>
-          <h1 className="mt-1 text-6xl font-black leading-[0.85] text-navy md:text-8xl">{p.displayName}</h1>
+          <h1 className="mt-1 text-6xl font-black leading-[0.85] text-ink md:text-8xl">{p.displayName}</h1>
           <Hoop tone="onChalk" className="mt-8 -mx-6 md:-mx-10" />
           {/* each block below brings its own space above it, so one that isn't there leaves no gap */}
           {p.bio ? (
@@ -75,7 +75,7 @@ export default async function PlayerPage({ params }: PageProps<"/squad/[id]">) {
               {facts.map(([k, v]) => (
                 <div key={k} className="rounded-2xl bg-chalk p-4">
                   <dt className="text-sm text-ink/60">{k}</dt>
-                  <dd className="mt-1 font-display text-2xl font-bold text-navy">{v}</dd>
+                  <dd className="mt-1 font-display text-2xl font-bold text-ink">{v}</dd>
                 </div>
               ))}
             </dl>

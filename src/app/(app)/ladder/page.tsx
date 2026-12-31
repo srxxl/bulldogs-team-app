@@ -58,7 +58,7 @@ export default async function LadderPage() {
                         <span
                           className={cn(
                             "display-num num-outline relative text-5xl font-extrabold md:text-6xl",
-                            mine ? "text-red" : "text-navy",
+                            mine ? "text-red" : "text-ink",
                           )}
                         >
                           {r.position}

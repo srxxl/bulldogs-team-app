@@ -113,7 +113,7 @@ export function AddActivitySheet({
                 return (
                   <li key={a.id} className="flex items-center gap-3 rounded-xl bg-white p-3">
                     <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold text-navy">{a.title}</p>
+                      <p className="truncate font-semibold text-ink">{a.title}</p>
                       <p className="truncate text-xs text-ink/60">{a.tag ?? a.body ?? "No details yet"}</p>
                     </div>
                     <button

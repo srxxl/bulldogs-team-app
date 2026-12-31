@@ -32,7 +32,7 @@ export function GameNotes({
                 </p>
                 {canDelete(n) && <DeleteNoteButton id={n.id} />}
               </div>
-              <h3 className="mt-1 text-2xl font-bold text-navy">{n.title}</h3>
+              <h3 className="mt-1 text-2xl font-bold text-ink">{n.title}</h3>
               <p className="mt-2 max-w-prose whitespace-pre-line text-ink/85">{n.body}</p>
             </li>
           ))}

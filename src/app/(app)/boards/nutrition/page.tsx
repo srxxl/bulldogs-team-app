@@ -25,7 +25,7 @@ export default async function NutritionPage() {
               {recipes.length} {recipes.length === 1 ? "recipe" : "recipes"}
             </p>
           </div>
-          <h1 className="mt-4 text-6xl leading-[0.9] font-black text-navy md:text-7xl">{b.title}</h1>
+          <h1 className="mt-4 text-6xl leading-[0.9] font-black text-ink md:text-7xl">{b.title}</h1>
           <p className="mt-3 max-w-2xl text-pretty text-ink/60">{b.intro}</p>
           <div className="mt-5">
             <AddRecipeSheet label={b.add} tags={b.tags} />

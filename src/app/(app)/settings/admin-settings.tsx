@@ -64,7 +64,7 @@ export async function AdminSettings() {
           <SectionTitle>PFL data</SectionTitle>
           <div className="space-y-6">
             <div>
-              <h3 className="mb-1 text-xl font-bold text-navy">PlayHQ sync</h3>
+              <h3 className="mb-1 text-xl font-bold text-ink">PlayHQ sync</h3>
               {connected ? (
                 <p className="mb-3 text-sm text-ink/70">
                   Fixture and ladder sync every morning.
@@ -82,7 +82,7 @@ export async function AdminSettings() {
             </div>
             <LadderPasteForm />
             <div>
-              <h3 className="mb-1 text-xl font-bold text-navy">Games</h3>
+              <h3 className="mb-1 text-xl font-bold text-ink">Games</h3>
               <p className="mb-3 text-sm text-ink/70">
                 Add a game PlayHQ hasn't got, like a final or a rescheduled round.
               </p>

@@ -34,7 +34,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
       </section>
       <section className="flex items-center px-6 py-12 md:px-14">
         <div className="w-full max-w-sm">
-          <h2 className="text-4xl font-extrabold text-navy">Sign in</h2>
+          <h2 className="text-4xl font-extrabold text-ink">Sign in</h2>
           <p className="mt-2 mb-8 text-ink/70">
             Use the account you play with. New here? Sign in and the team admin will let you in.
           </p>

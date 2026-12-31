@@ -119,7 +119,7 @@ export function DoneSheet({
         }
       >
         <form action={action} className="space-y-4">
-          <p className="-mt-2 font-display text-xl font-bold text-navy">{title}</p>
+          <p className="-mt-2 font-display text-xl font-bold text-ink">{title}</p>
           <input type="hidden" name="pinId" value={pinId} />
           <div className="grid grid-cols-2 gap-3">
             <Field label="Distance (km)" name="distanceKm" state={state} hint="Optional">

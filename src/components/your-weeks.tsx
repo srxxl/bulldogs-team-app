@@ -55,7 +55,7 @@ export function YourWeeks({ weeks, thisWeek, className }: { weeks: HoopWeek[]; t
           {[...months].map(([key, ws]) => {
             return (
               <li key={key} className="shrink-0 snap-start rounded-2xl bg-chalk p-4">
-                <h3 className="font-display text-2xl font-bold text-navy">
+                <h3 className="font-display text-2xl font-bold text-ink">
                   {MONTHS[Number(key.slice(5)) - 1]}
                   {key.slice(0, 4) !== thisWeek.slice(0, 4) && ` ${key.slice(0, 4)}`}
                 </h3>

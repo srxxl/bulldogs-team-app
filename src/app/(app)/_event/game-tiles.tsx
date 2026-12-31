@@ -247,10 +247,10 @@ function TileFor({
           {/* at the bottom of the tile, like the other tiles' numbers */}
           {row ? (
             <p className="mt-auto flex items-baseline gap-0.5 pt-2">
-              <span className="display-num num-outline text-5xl font-extrabold text-navy [-webkit-text-stroke-width:1.5px]">
+              <span className="display-num num-outline text-5xl font-extrabold text-ink [-webkit-text-stroke-width:1.5px]">
                 {row.position}
               </span>
-              <span className="font-display text-lg font-bold text-navy">{suffix(row.position)}</span>
+              <span className="font-display text-lg font-bold text-ink">{suffix(row.position)}</span>
               <span className="ml-2 text-sm text-ink/60">
                 {row.won}–{row.lost}
               </span>
@@ -302,7 +302,7 @@ function TileFor({
                       {/* your 3, 2 and 1, the votes in navy before each first name */}
                       <PlayerFace name={f.name} image={f.image} size={big ? 56 : 40} />
                       <span className={cn("truncate font-semibold", big ? "max-w-24 text-sm" : "max-w-16 text-xs")}>
-                        <span className={cn("font-display font-black text-navy", big ? "text-lg" : "text-sm")}>
+                        <span className={cn("font-display font-black text-ink", big ? "text-lg" : "text-sm")}>
                           {f.badge}
                         </span>
                         <span className="sr-only"> {f.badge === 1 ? "vote" : "votes"} for</span> {f.name.split(" ")[0]}

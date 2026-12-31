@@ -38,7 +38,7 @@ export function GameVotes({
 
       {results && (
         <div className="rounded-2xl bg-chalk p-4">
-          <h3 className="text-xl font-bold text-navy">
+          <h3 className="text-xl font-bold text-ink">
             This game <span className="font-sans text-sm font-medium text-ink/50">coaches only</span>
           </h3>
           {results.length === 0 ? (
@@ -51,7 +51,7 @@ export function GameVotes({
 
       {season && (
         <div className="rounded-2xl bg-chalk p-4">
-          <h3 className="text-xl font-bold text-navy">
+          <h3 className="text-xl font-bold text-ink">
             Season{" "}
             <span className="font-sans text-sm font-medium text-ink/50">since {formatDateOnly(season.start)}</span>
           </h3>
@@ -108,7 +108,7 @@ export function VoteRows({
               </span>
             )}
           </span>
-          <span className={cn("display-num shrink-0 font-black text-navy", compact ? "text-xl" : "text-2xl")}>
+          <span className={cn("display-num shrink-0 font-black text-ink", compact ? "text-xl" : "text-2xl")}>
             {r.points}
           </span>
         </li>

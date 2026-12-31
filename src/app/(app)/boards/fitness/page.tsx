@@ -83,13 +83,13 @@ export default async function FitnessPage() {
                 key={p.id}
                 className={cn(
                   "flex min-h-72 min-w-0 flex-col rounded-[28px] p-5",
-                  log ? "bg-powder text-navy" : "bg-white text-ink",
+                  log ? "bg-powder text-ink" : "bg-white text-ink",
                 )}
               >
                 <div className="flex items-start gap-2">
                   <div className="min-w-0 flex-1">
                     {p.tag && <p className="mb-1 text-sm font-semibold text-red">{p.tag}</p>}
-                    <h2 className="font-display text-4xl leading-[0.92] font-black text-navy">{p.title}</h2>
+                    <h2 className="font-display text-4xl leading-[0.92] font-black text-ink">{p.title}</h2>
                   </div>
                   {log && (
                     <span

@@ -22,7 +22,7 @@ function DoneRow({ d, cols, onFill }: { d: WeekDone; cols: string[]; onFill?: bo
             <div key={label} className={STAT_WIDTH[label]}>
               {stats.has(label) && (
                 <>
-                  <dd className="font-display text-xl leading-none font-black text-navy">{stats.get(label)}</dd>
+                  <dd className="font-display text-xl leading-none font-black text-ink">{stats.get(label)}</dd>
                   <dt className="text-xs text-ink/55">{label}</dt>
                 </>
               )}
@@ -72,7 +72,7 @@ export function PinDoneList({
           ))}
         </span>
         <span className="min-w-0">
-          <span className="block font-display text-xl leading-none font-black text-navy">{done.length} done</span>
+          <span className="block font-display text-xl leading-none font-black text-ink">{done.length} done</span>
           {totals.distanceM > 0 && (
             <span className="block text-xs text-ink/60">{formatDistance(totals.distanceM)} between them</span>
           )}

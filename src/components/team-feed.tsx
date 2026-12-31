@@ -72,7 +72,7 @@ export function TeamFeed({ done, empty }: { done: WeekDone[]; empty: string }) {
                 <dl className="mt-3 flex gap-6">
                   {stats.map((s) => (
                     <div key={s.label}>
-                      <dd className="font-display text-3xl leading-none font-black text-navy">{s.value}</dd>
+                      <dd className="font-display text-3xl leading-none font-black text-ink">{s.value}</dd>
                       <dt className="text-xs text-ink/55">{s.label}</dt>
                     </div>
                   ))}

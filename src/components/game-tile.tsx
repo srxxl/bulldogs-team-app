@@ -55,7 +55,7 @@ export function GameTile({
           className={cn(
             "pr-12 font-display font-bold leading-none",
             big ? "text-3xl" : "text-xl",
-            tone === "white" ? "text-navy" : "text-white",
+            tone === "white" ? "text-ink" : "text-white",
           )}
         >
           <Link

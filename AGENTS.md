@@ -96,6 +96,7 @@ Tokens (see `globals.css`):
 | `red`    | `#d32427` | Club red. Hoop band, alerts, the one accent per view |
 | `chalk`  | `#eef0f6` | Cool paper background (oval-line white, not cream)   |
 | `powder` | `#c9d4ef` | Soft fills, chips, empty states                      |
+- Colour roles (keep every page to these): **ink** for all text, including headings, titles, names and big numbers; **navy** for the one solid hero block on a page, buttons, selected states and chips; **red** as the one accent; **powder/chalk/mist** for soft fills and cards. Don't use navy for text and surfaces on the same page: a navy heading over navy panels and navy buttons reads as all-blue. Player faces are powder with navy initials; red guernsey numbers only where the number helps find the player (team board, mini ground, voting grid).
 - Type: **Big Shoulders** (display, numbers, headings) + **Hanken Grotesk** (body/UI). Sentence case everywhere; no tracked all-caps eyebrows, no `→` in buttons, no middle-dot meta strings, no monospace labels.
 - Signature element: the **hoop band** (`<Hoop />`, red-white-red stripes from the crest). Use it once per screen at most.
 - Guernsey numbers are huge outlined Big Shoulders numerals — the player card's hero.

@@ -321,17 +321,82 @@ async function main() {
         howTo: "Two lines on the 30m arc, one each side. Three shots each, then rotate.",
         link: "https://www.afl.com.au/",
       },
+      {
+        authorId: users[0].id,
+        title: "Tackle technique on bags",
+        minutes: 15,
+        focus: "Contested",
+        howTo:
+          "Pairs with a bag. Head to the side, wrap both arms, drive with the legs. Five each shoulder, then live at half pace.",
+      },
+      {
+        authorId: users[1].id,
+        title: "Ground ball gets",
+        minutes: 10,
+        focus: "Contested",
+        howTo:
+          "Coach rolls it out, two players compete. Get low, hands under the ball, handball to the runner going past.",
+      },
+      {
+        authorId: users[0].id,
+        title: "Overhead marking",
+        minutes: 10,
+        focus: "Skills",
+        howTo: "Threes: kicker, marker, defender. Hands out in front, eyes on the ball. Rotate every five kicks.",
+      },
+      {
+        authorId: users[0].id,
+        title: "Forward entries",
+        minutes: 20,
+        focus: "Match sim",
+        howTo:
+          "Mids carry through the middle and look up. Forwards lead one at a time, the next filling the space behind.",
+      },
+      {
+        authorId: users[1].id,
+        title: "Repeat 150s",
+        minutes: 12,
+        focus: "Fitness",
+        howTo: "8 x 150m, go every 90 seconds. Run in position groups and keep the group together.",
+      },
+      {
+        authorId: users[0].id,
+        title: "Backline spoil and sweep",
+        minutes: 15,
+        focus: "Match sim",
+        howTo: "Long ball in, one defender spoils to the boundary side, the next sweeps it up and runs it out.",
+      },
+      {
+        authorId: users[0].id,
+        title: "Small-sided game",
+        minutes: 20,
+        focus: "Match sim",
+        howTo: "9 a side on half the oval. Two handballs before every kick. Winner picks the cool-down song.",
+      },
+      {
+        authorId: users[1].id,
+        title: "Cool-down stretch",
+        minutes: 10,
+        focus: "Cool-down",
+        howTo: "Easy lap together, then calves, hamstrings, quads, hips. 30 seconds on each side.",
+      },
     ])
     .returning({ id: t.drill.id });
-  if (trainingIds[0]) {
-    await db
-      .insert(t.sessionDrill)
-      .values([0, 1, 2, 5].map((n, position) => ({ eventId: trainingIds[0].id, drillId: catalog[n].id, position })));
-  }
+  // A plan for every session, by place in the catalog above: warm up, a few drills, cool down.
+  const plans = [
+    [0, 1, 2, 5, 13],
+    [0, 6, 7, 11, 13],
+    [0, 3, 8, 9, 13],
+    [0, 10, 4, 12, 13],
+  ];
+  const sessionDrills = trainingIds.flatMap((session, i) =>
+    plans[i % plans.length].map((n, position) => ({ eventId: session.id, drillId: catalog[n].id, position })),
+  );
+  if (sessionDrills.length) await db.insert(t.sessionDrill).values(sessionDrills);
   // Training RSVPs: the next sessions fill up like real weeks (busy, busy, quieter), a few can't make it,
   // and some players haven't answered yet. Skips the coach (users[0]) and the pending sign-up.
   const squad = users.slice(1, -1);
-  const turnout = [0.75, 0.6, 0.4];
+  const turnout = [0.75, 0.6, 0.4, 0.3];
   const trainingRsvps: (typeof t.availability.$inferInsert)[] = [];
   trainingIds.slice(0, turnout.length).forEach((session, n) => {
     squad.forEach((u, i) => {
@@ -459,6 +524,36 @@ const RECIPES: { title: string; body: string; tag: string; link?: string }[] = [
     title: "Lentil and veg soup",
     body: "Red lentils, carrot, celery, onion, tinned tomatoes, stock, cumin. 30 minutes on the stove, freezes for weeks.",
     tag: "Dinner",
+  },
+  {
+    title: "Beef and broccoli stir-fry",
+    body: "Beef strips, broccoli, snow peas, garlic, ginger, soy, a little honey. Hot pan, 10 minutes, over rice. Doubles easily for lunch.",
+    tag: "Dinner",
+  },
+  {
+    title: "Yoghurt, berry and muesli jars",
+    body: "Greek yoghurt, frozen berries, muesli, chia seeds. Make four on Sunday night and breakfast is sorted until Thursday.",
+    tag: "Breakfast",
+  },
+  {
+    title: "Pre-training toast",
+    body: "Two slices of toast, peanut butter, sliced banana. About an hour before training, with a big glass of water.",
+    tag: "Pre-game",
+  },
+  {
+    title: "Savoury muffins",
+    body: "2 cups self-raising flour, 2 eggs, 1 cup milk, grated zucchini, corn, cheese. 180°C for 22 minutes. Freeze the spares.",
+    tag: "Snack",
+  },
+  {
+    title: "Chickpea curry",
+    body: "Onion, garlic, curry paste, two tins of chickpeas, tinned tomatoes, coconut milk, spinach. 25 minutes, serve with rice.",
+    tag: "Dinner",
+  },
+  {
+    title: "Chicken burrito bowls",
+    body: "Shredded chicken, rice, black beans, corn, tomato salsa, avo, lime. Put it all out and let everyone build their own.",
+    tag: "Recovery",
   },
 ];
 

@@ -188,7 +188,7 @@ export function TeamBoard({
                 if (group.length === 0) return null;
                 return (
                   <div key={status} className="flex min-w-0 items-center gap-3">
-                    <h3 className="w-16 shrink-0 text-lg leading-tight font-bold text-navy">{title}</h3>
+                    <h3 className="w-16 shrink-0 text-lg leading-tight font-bold text-ink">{title}</h3>
                     <ul className="flex min-w-0 flex-1 gap-2 overflow-x-auto p-1">
                       {group.map((p) => (
                         <li key={p.id} className="shrink-0">
@@ -254,7 +254,7 @@ export function TeamBoard({
           ] as const
         ).map(([title, slots]) => (
           <div key={title}>
-            <h3 className="mb-2 px-1 text-lg font-bold text-navy">{title}</h3>
+            <h3 className="mb-2 px-1 text-lg font-bold text-ink">{title}</h3>
             <div className={cn("grid gap-2", slots.length === 4 ? "grid-cols-4" : "grid-cols-2")}>
               {slots.map((s) => (
                 <BenchSpot

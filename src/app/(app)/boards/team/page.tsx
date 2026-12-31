@@ -30,7 +30,7 @@ export default async function TeamWeekPage({ searchParams }: PageProps<"/boards/
         <div className="flex items-start gap-3">
           <BackButton href="/boards#weeks" to="your weeks" className="text-navy" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-3xl font-bold text-navy">Week of {formatDateOnly(week)}</h1>
+            <h1 className="text-3xl font-bold text-ink">Week of {formatDateOnly(week)}</h1>
             <p className="text-sm text-ink/60">
               {picks.length === 0 ? "Nothing was picked." : `Picked: ${picks.map((p) => p.title).join(", ")}.`}
             </p>
@@ -39,12 +39,12 @@ export default async function TeamWeekPage({ searchParams }: PageProps<"/boards/
         {done.length > 0 && (
           <dl className="mt-4 flex gap-6 pl-14">
             <div>
-              <dd className="font-display text-4xl leading-none font-black text-navy">{done.length}</dd>
+              <dd className="font-display text-4xl leading-none font-black text-ink">{done.length}</dd>
               <dt className="text-xs text-ink/55">things done</dt>
             </div>
             {totals.distanceM > 0 && (
               <div>
-                <dd className="font-display text-4xl leading-none font-black text-navy">
+                <dd className="font-display text-4xl leading-none font-black text-ink">
                   {formatDistance(totals.distanceM)}
                 </dd>
                 <dt className="text-xs text-ink/55">run by the team</dt>

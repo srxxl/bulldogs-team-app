@@ -124,7 +124,7 @@ export function ComingBody({ data, withRsvp }: { data: LoadedEvent; withRsvp?: b
           const people = rsvps.filter((r) => r.status === status);
           return (
             <div key={status}>
-              <h3 className="mb-2 text-xl font-bold text-navy">
+              <h3 className="mb-2 text-xl font-bold text-ink">
                 {label} <span className="font-sans text-base font-medium text-ink/50">{people.length}</span>
               </h3>
               {people.length === 0 ? (
@@ -168,7 +168,7 @@ export function OpponentBody({ data }: { data: LoadedEvent }) {
             ["%", oppRow.percentage.toFixed(0)],
           ].map(([k, v]) => (
             <div key={k} className="rounded-xl bg-chalk p-2">
-              <dd className="display-num text-3xl font-bold text-navy">{v}</dd>
+              <dd className="display-num text-3xl font-bold text-ink">{v}</dd>
               <dt className="text-xs text-ink/60">{k}</dt>
             </div>
           ))}
@@ -176,7 +176,7 @@ export function OpponentBody({ data }: { data: LoadedEvent }) {
       ) : (
         <p className="text-sm text-ink/60">They're not on the ladder yet.</p>
       )}
-      <h3 className="mt-6 mb-2 text-xl font-bold text-navy">Head to head</h3>
+      <h3 className="mt-6 mb-2 text-xl font-bold text-ink">Head to head</h3>
       {h2h.played === 0 ? (
         <p className="text-sm text-ink/60">We haven't played them before. Fresh start.</p>
       ) : (

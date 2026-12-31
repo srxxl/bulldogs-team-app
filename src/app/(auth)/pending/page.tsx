@@ -16,7 +16,7 @@ export default async function PendingPage() {
     <main className="grid min-h-dvh place-items-center px-6">
       <div className="max-w-md text-center">
         <Crest size={88} className="mx-auto" />
-        <h1 className="mt-6 text-5xl font-extrabold text-navy">Nearly there, {me.name.split(" ")[0]}</h1>
+        <h1 className="mt-6 text-5xl font-extrabold text-ink">Nearly there, {me.name.split(" ")[0]}</h1>
         <p className="mt-4 text-ink/70">
           You're signed in as <strong className="text-ink">{me.email}</strong>. The team admin needs to approve you
           before you can see the team. Give them a nudge at training, then refresh this page.

@@ -53,7 +53,7 @@ export function PlayerCard({
           )}
         </div>
         <div className="p-3">
-          <p className="truncate font-display text-xl font-bold leading-tight text-navy">
+          <p className="truncate font-display text-xl font-bold leading-tight text-ink">
             {player.guernsey != null && <span className="sr-only">Number {player.guernsey}, </span>}
             {player.displayName}
           </p>

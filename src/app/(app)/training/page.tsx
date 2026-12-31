@@ -42,7 +42,7 @@ export default async function TrainingPage() {
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <h2 className="text-3xl font-bold text-navy">{formatLongDay(s.startsAt)}</h2>
+                        <h2 className="text-3xl font-bold text-ink">{formatLongDay(s.startsAt)}</h2>
                         {!usual(s) && <p className="text-sm text-ink/60">{whenWhere(s)}</p>}
                       </div>
                       <span className="shrink-0 pt-1.5 text-sm font-semibold text-red">{relativeDay(s.startsAt)}</span>
@@ -54,7 +54,7 @@ export default async function TrainingPage() {
                         ))}
                       </span>
                       <span className="text-sm text-ink/70">
-                        <span className="display-num mr-1 text-2xl font-bold text-navy">{yes.length}</span>
+                        <span className="display-num mr-1 text-2xl font-bold text-ink">{yes.length}</span>
                         coming
                       </span>
                     </div>
@@ -64,7 +64,7 @@ export default async function TrainingPage() {
                         {drills.map((d, n) => (
                           <li key={d.id} className="flex items-baseline gap-3">
                             <span className="display-num w-5 shrink-0 text-xl font-black text-red">{n + 1}</span>
-                            <span className="min-w-0 truncate font-semibold text-navy">{d.title}</span>
+                            <span className="min-w-0 truncate font-semibold text-ink">{d.title}</span>
                           </li>
                         ))}
                       </ol>

@@ -60,7 +60,7 @@ export function EventRowLink({
           <p className="text-sm text-ink/60">
             {[ev.round, formatTime(ev.startsAt), ev.venueName].filter(Boolean).join(", ")}
           </p>
-          <p className={cn("truncate font-display text-2xl font-bold text-navy", ev.cancelled && "line-through")}>
+          <p className={cn("truncate font-display text-2xl font-bold text-ink", ev.cancelled && "line-through")}>
             {ev.title}
           </p>
           <div className="mt-1 flex flex-wrap gap-1.5">

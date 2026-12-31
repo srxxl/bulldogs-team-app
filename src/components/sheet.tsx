@@ -47,7 +47,7 @@ export function Sheet({
       >
         <div className="p-5 md:p-7">
           <div className="mb-5 flex items-center justify-between">
-            <h2 className="text-3xl font-bold text-navy">{title}</h2>
+            <h2 className="text-3xl font-bold text-ink">{title}</h2>
             <button
               type="button"
               aria-label="Close"
